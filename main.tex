@@ -1,0 +1,271 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{circledsteps}
+\usepackage[backend=biber,style=alphabetic]{biblatex}
+\addbibresource{Cite.bib}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{discussion}{Discussion}
+\newtheorem*{remark}{Remark}
+\newtheorem*{mainthm}{Main Theorem}
+\theoremstyle{definition}
+\newtheorem{fact}{Fact}
+\newtheorem{question}{Question}
+\newtheorem*{acknowledgment}{Acknowledgment}
+\newtheorem{idea}{Idea}
+\newtheorem*{note}{Note}
+\newtheorem{answer}{Answer}
+\newtheorem*{notation}{Notation}
+\newtheorem{proposition}{Proposition}
+\newtheorem{assumption}[proposition]{Assumption}
+\newtheorem{convention}[proposition]{Convention}
+\newtheorem{observation}[proposition]{Observation}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem{example}[proposition]{Example}
+\theoremstyle{remark}
+\newtheorem*{claim}{Claim}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\bs}{\backslash}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\e}{\epsilon}
+\newcommand{\fa}{\forall}
+\newcommand{\ex}{\exists}
+\newcommand{\va}{\varphi}
+\newcommand{\om}{\omega}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\de}{\delta}
+\newcommand{\ga}{\gamma}
+\newcommand{\ka}{\kappa}
+\newcommand{\ap}{\aleph}
+\newcommand{\la}{\lambda}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\p}{\mathcal{P}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\es}{\emptyset}
+\newcommand{\re}{\restriction}
+\newcommand{\st}{\subset}
+
+\title{Versions of equivalent statements to the Axiom of Choice}
+\author{Mohamed AlFardan}
+\date{October 2025}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    In this paper, we investigate whether it is possible or not to find uncountable cardinals that admit a similar property to an equivalent statement to the Axiom of Choice. We focus on the Teichmuller-Tukey lemma and the Tychonoff product theorem. \\
+    We prove that the answer is negative for the Teichmuller-Tukey lemma while the answer for the Tychonoff product theorem is equivalent to the existence of a Strongly compact cardinal.
+\end{abstract}
+\section{The Teichmüller-Tukey property}
+We begin by defining finite characters and stating the lemma that motivated this idea. 
+
+\begin{notation}
+    Let $\ka$ be a cardinal and let $A$ be a set. We use the following notation
+    $$[A]^{<\ka} = \{ B \st A \ : \ |B|<\ka\}.$$
+\end{notation}
+\begin{definition}[Finite character]
+    A non-empty set $\A$ is said to have finite character if 
+    $$A \in \A \iff [A]^{<\om} \st \A.$$
+\end{definition}
+\begin{lemma}[Teichmüller-Tukey]
+    Every set of finite character has a maximal $\st$-set.
+\end{lemma}
+
+\begin{definition}
+    Let $\ka$ be a cardinal. A set $\A$ is said to have $<\ka-$character if 
+    $$A \in \A \iff [A]^{<\ka} \st \A.$$
+\end{definition}
+\begin{discussion}
+    The Teichmüller-Tukey lemma can be restated as "Every set of $<\om-$character has a maximal $\st-$set". One may wonder: Can we find an uncountable cardinal such that this property holds for sets of $<\ka-$character? Let us call this property "the Teichmüller-Tukey Property". The answer to this question is negative which tells us that $\om$ is the unique infinite cardinal with the Teichmüller-Tukey property.
+\end{discussion}
+
+\subsection{The Failure of the Teichmüller-Tukey property for uncountable cardinals.}
+
+\begin{theorem}
+    The Teichmüller-Tukey property doesn't hold for $\om_1$. 
+    \begin{proof}
+        If the Teichmüller-Tukey property holds for sets of $<\om_1$-character (or countable character), then every collection of sets with the countable intersection property must be contained in a maximal collection of sets with the countable intersection which implies that products of Lindelöf spaces must be Lindelöf which is not true.
+    \end{proof}
+\end{theorem}
+\begin{theorem}
+    Let $\ka$ be a cardinal such that $\ka \geq \om_2$. Then, the Teichmüller-Tukey property doesn't hold for $\ka$. 
+    \begin{proof}
+        Let $\la$ be an infinite cardinal such that $\la^+<\ka$. Let $\A = [\ka]^{\leq \la}$. 
+        \begin{claim}
+            $\A$ has $<\ka-$character. For which, we need to show that $A \in \A$ if and only if $[A]^{<\ka} \st \A$. \\
+            Let $A \in \A$, then $|A| \leq \la < \ka$ so $[A]^{<\ka} = [A]^{\leq \la} \st [\ka]^{\leq \la} = \A$. \\
+            Suppose $[A]^{<\ka} \st \A = [\ka]^{\leq \la}$. Observe that $A \st \ka$ as if not, then for $a \in A \bs \ka$, $\{a\} \in [A]^{<\ka} \bs \A$, a contradiction. Now, if $|A| > \la$, there is a subset $B \st A$ such that $|B| = \la^+$ which means $B \in [A]^{<\ka} \bs [\ka]^{\leq \la}$, a contradiction. Whence, $|A| \leq \la$ and so $A \in [\ka]^{\leq \la}$. \\
+            This proves the claim.
+        \end{claim}
+        Now, let $M \in \A$, then $M \st \ka$ and $|M| \leq \la<\ka$ so there exists an $a \in \ka \bs M$. Now, $M \st_\neq M \cup \{a\}$ and $M \cup \{a\} \in \A$ which proves that $\A$ doesn't have a maximal $\st-$set and so $\ka$ doesn't have the Teichmüller-Tukey property.
+    \end{proof}
+\end{theorem}
+
+\section{Strongly compact cardinals and the Box Topologies.}
+
+Usuba in \cite{USUBA2021107538} proves that an uncountable cardinal $\ka$ is strongly compact if and only if products of $\ka-$Lindelöf spaces are $\ka-$Lindelöf in the product topology. We prove that this assertion is actually equivalent to the product being $\ka-$Lindelöf in the $\ka-$box topology.
+
+
+\begin{definition}
+    Let $X$ be a topological space and let $\F$ be a filter on $X$. We say that $x \in X$ is a cluster point of $\F$ if
+    $$x \in \bigcap_{A \in \F} \bar{A}.$$
+\end{definition}
+
+\begin{definition}
+    Let $X$ be a topological space and let $\F$ be a filter on $X$. We say that $x \in X$ is a limit point of $\F$ if $\F$ contains every neighborhood of $x$. \\
+    We also say that $\F$ converges to $x$.
+\end{definition}
+
+\begin{note}
+    If $\F$ is an ultrafilter on a topological space $X$, then cluster points and limit points coincide.
+\end{note}
+
+\begin{lemma}\label{easy char}
+    Let $\ka$ be a cardinal. A topological space $X$ is $\ka-$Lindelöf if and only if every $\ka-$complete collection of closed sets has a non-empty intersection.
+    \begin{proof}
+        $(\implies)$ Suppose $X$ is $\ka-$Lindelöf and suppose by way of contradiction that there is a $\ka-$complete collection of closed sets with empty intersection $\{C_s\}_{s \in S}$. Let $O_s = X \bs C_s$, then 
+        $$\bigcup_{s \in S}O_s = X \bs \bigcap_{s \in S} C_s = X.$$
+        But for $\eta<\ka$ and $\{O_\al\}_{\al<\eta} \st \{O_s\}_{s \in S}$, we have 
+        $$\bigcup_{\al<\eta}O_\al = X \bs \bigcap_{\al<\eta}C_\al \neq X,$$
+        a contradiction. \\
+        $(\impliedby)$ Suppose every $\ka-$complete collection of closed sets has a non-empty intersection and suppose by way of contradiction that $X$ is not $\ka-$Lindelöf. Let $\{O_s\}_{s \in S}$ be an open cover with no sub-cover of cardinality smaller than $\ka$. Consider $C_s = X \bs O_s$, then for $\eta<\ka$ and $\{C_\al\}_{\al<\eta} \st \{C_s\}_{s \in S}$, we have 
+        $$\bigcap_{\al<\eta}C_\al =X \bs \bigcup_{\al<\eta}O_s \neq \es.$$
+        But,
+        $$\bigcap_{s \in S}C_s = X \bs \bigcup_{s \in S}O_s = \es,$$
+        a contradiction.
+    \end{proof}
+\end{lemma}
+\begin{lemma}\label{char 1}
+    A space $X$ is $\ka-$Lindelöf if and only if every $\ka-$complete filter has a cluster point.
+    \begin{proof}
+        $(\implies)$ suppose that $X$ is $\ka-$Lindelöf, and let $\F$ be a $\ka-$complete filter. Then, $\{\bar{A} \ : \ A \in \F\}$ is a $\ka-$complete collection of closed sets and so as $X$ is $\ka-$Lindelöf,
+        $$\bigcap_{A \in \F}\bar{A} \neq \es.$$
+        $(\impliedby)$ Suppose that every $\ka-$complete filter has a cluster point. Let $\F_0$ be a $\ka-$complete collection of closed sets. Then,
+        $$\F = \{ A \st X \ : \ \ex C \in \F_0 \ (C \st A)\}$$
+        is a $\ka-$complete filter on $X$. Whence,
+        $$\es \neq \bigcap_{A \in \F}\bar{A} \st \bigcap_{A \in \F_0} A.$$
+    \end{proof}
+\end{lemma}
+
+\begin{lemma}\label{char 2}
+    Let $\ka$ be a strongly compact cardinal. Then, a topological space $X$ is $\ka-$Lindelöf if and only if every $\ka-$complete ultrafilter converges.
+    \begin{proof}
+        $(\implies)$ Almost identical to $(\implies)$ in Lemma \ref{char 1}. \\
+        $(\impliedby)$ Suppose every $\ka-$complete ultrafilter converges. Let $\F_0$ be a $\ka-$complete collection of closed sets. Let $\U$ be a $\ka$-complete ultrafilter extending the $\ka-$complete filter
+        $$\F = \{ A \st X \ : \ \ex C \in \F_0 \ (C \st A)\}$$
+        then
+        $$\es \neq \bigcap_{A \in \U}\bar{A} \st \bigcap_{A \in \F_0} A.$$
+    \end{proof}
+\end{lemma}
+\begin{theorem}\label{big}
+    Suppose $\ka$ is a strongly compact cardinal, then products of $\ka-$Lindelöf spaces are $\ka-$Lindelöf in the $\ka-$box topology.
+    \begin{proof}
+        $(\implies)$ Let $\ka$ be a strongly compact cardinal and let $\{X_s\}_{s \in S}$ be a collection of $\ka-$Lindelöf spaces. Let 
+        $$X = \prod_{s \in S}X_s.$$
+        Let $\U$ be a $\ka$-complete ultrafilter on $X$. It suffices to prove that 
+        $$\bigcap_{A \in \U}\bar{A} \neq \es.$$
+        If $Y \st X$ and for all $U \in \U$, $Y \cap U \neq \es$ and $Y \notin \U$, then 
+        $$\U \st_\neq \U \cup \{A \st X \ : \ Y \st A\}$$
+        is a filter extending $\U$, a contradiction. \\
+        Thus, if $Y$ meets every set in $\U$, then $Y \in \U$. $(*)$\\
+        Claim: For every $s \in S$, $\U_s = \{\overline{p_s(A)}\}_{A \in \U}$ is $\ka-$complete. For which, observe that for any $\eta<\ka$, $\bigcap_{\al<\eta} A_\al \st A_\al$ for all $\al<\eta$ and so 
+        $$\es \neq p_s(\bigcap_{\al<\eta} A_\al) \st p_s(A_\al) \ \fa \al<\eta.$$
+        Which means, 
+        $$\es \neq p_s(\bigcap_{\al<\eta} A_\al) \st \bigcap_{\al<\eta} p_s(A_\al) \st \bigcap_{\al<\eta} \overline{p_s(A_\al)}.$$
+        Now, for each $s \in S$, $X_s$ is $\ka-$Lindelöf and so there is an $x_s \in \bigcap_{A \in \U} \overline{p_s(A)}.$ \\
+        Now, let $W_s$ be a neighborhood of $x_s \in X_s$, then $W_s \cap p_s(A) \neq \es$ for all $A \in \U$ which means $p_s^{-1}(W_s) \cap A \neq \es$ for all $A \in \U$ and so by $(*)$, $p_s^{-1}(W_s) \in \U$ for all $s \in S$. \\
+        To finish up the proof, we will show that $(\# \#)$ $x = \{x_s\}_{s \in S} \in \bigcap_{A \in \U} \overline{A}.$\\
+        For which, observe that $p_{s_0}^{-1}(W_{s_0}) = \prod_{s \in S} V_s$ where $V_s = X_s$ for $s \neq s_0$ and $V_{s_0} = W_{s_0} (\#)$. Recall that the set of products $\prod_{s \in S} U_s$ such that $U_s \neq X_s$ only for $<\ka$ many $s \in S$ and $x_s \in U_s \st_{open} X_s$ for all $s \in S$ is a base at $x = \{x_s\}_{s \in S}$. Since $\U$ is $\ka-$complete, then this base at $x$ is contained in $\U$ by $(\#)$, and so for any neighborhood $U$ of $x$, $U \cap A \neq \es$ for all $A \in \U$ and so $x \in \overline{A}$ for all $A \in \U.$
+    \end{proof}
+\end{theorem}
+
+\begin{remark}
+    For the readers wondering whether the same proof can be applied to products of compact spaces using only the Ultrafilter lemma (Every filter can be extended to an ultrafilter) and without using the axiom of choice, the answer is no, as the step $(\# \#)$ in the proof of Theorem \ref{big} requires the axiom of choice if we do not assume that $X_s$ is Hausdorff for all $s \in S$. In this case, all we know is that for $s \in S$,
+    $$\bigcap_{A \in \U} \overline{p_s(A)} \neq \es.$$
+    To get the next step, we need
+    $$\prod_{s \in S}[ \bigcap_{A \in \U} \overline{p_s(A)}] \neq \es.$$
+    Which cannot be obtained without the axiom of choice. \\
+    If each $X_s$ is assumed to be Hausdorff, then for each $s \in S$, there is a unique $x_s \in \bigcap_{A \in \U} \overline{p_s(A)}$ and so we do not need the axiom of choice to get 
+    $$x = \{x_s\} \in \prod_{s \in S} [\bigcap_{A \in \U} \overline{p_s(A)}].$$
+    Here, it is easy to check that $\{ p_s(A) \ : \ A \in \U\}$ is an ultrafilter on $X_s$ and hence converges to a unique $x_s \in X_s$.
+\end{remark}
+\begin{theorem}
+    The following are equivalent for an uncountable cardinal $\ka$.\\
+    \begin{enumerate}
+        \item $\ka$ is strongly compact.
+        \item Products of $\ka-$Lindelöf spaces are $\ka-$Lindelöf in the product topology. 
+        \item Products of $\ka-$Lindelöf spaces are $\ka-$Lindelöf in the $\ka-$box topology.
+    \end{enumerate}
+    \begin{proof}
+        $(1) \implies (3)$ by Theorem \ref{big}. \\
+        $(3) \implies (2)$ as the product topology is contained in the $\ka-$box topology. \\
+        $(2) \implies (1)$ by the work of Usoba (Theorem 1.3) in \cite{USUBA2021107538}.
+    \end{proof}
+\end{theorem}
+
+\section{On $\de-$strongly compact cardinals.}
+
+\begin{definition}
+    Let $\de \leq \ka$ be infinite cardinals. We say that $\ka$ is $\de-$strongly compact if for any set $S$, every $\ka-$complete filter on $S$ can be extended to a $\de-$complete ultrafilter.
+\end{definition}
+
+\begin{note}
+    Usoba proves (Theorem 1.3) in \cite{USUBA2021107538} that a cardinal $\ka$ is $\de-$strongly comapct if and only if products of $\de-$Lindelöf spaces are $\ka-$Lindelöf in the product topology.
+\end{note}
+
+\begin{theorem}\label{Big generalized}
+    Suppose that $\de \leq \ka$ and that $\ka$ is $\de-$strongly compact, then products of $\de-$Lindelöf spaces are $\ka-$Lindelöf in the $\de-$box topology.
+    \begin{note}
+        The proof of this Theorem is almost identical to the proof of Theorem \ref{big}.
+    \end{note}
+    \begin{proof}
+        Suppose that $\{X_s\}_{s \in S}$ is a collection of $\de-$Lindelöf spaces. Let $X=\prod_{s \in S}X_s$ and endow $X$ with the $\de-$box topology. Suppose $\F$ is a $\ka-$complete filter on $X$. It suffices (by Lemma \ref{char 1}) to show that $\bigcap_{A \in \F} \bar{A} \neq \es$. \\
+        Let $\U$ be a $\de-$complete ultrafilter extending $\F$. It suffices to show $\bigcap_{A \in \U} \bar{A} \neq \es.$ \\
+        If $Y \st X$ and for all $U \in \U$, $Y \cap U \neq \es$ and $Y \notin \U$, then 
+        $$\U \st_\neq \U \cup \{A \st X \ : \ Y \st A\}$$
+        is a filter extending $\U$, a contradiction. \\
+        Thus, if $Y$ meets every set in $\U$, then $Y \in \U$. $(*)$\\
+        Claim: For every $s \in S$, $\U_s = \{\overline{p_s(A)}\}_{A \in \U}$ is $\de-$complete. For which, observe that for any $\eta<\de$, $\bigcap_{\al<\eta} A_\al \st A_\al$ for all $\al<\eta$ and so 
+        $$\es \neq p_s(\bigcap_{\al<\eta} A_\al) \st p_s(A_\al) \ \fa \al<\eta.$$
+        Which means, 
+        $$\es \neq p_s(\bigcap_{\al<\eta} A_\al) \st \bigcap_{\al<\eta} p_s(A_\al) \st \bigcap_{\al<\eta} \overline{p_s(A_\al)}.$$
+        Now, for each $s \in S$, $X_s$ is $\de-$Lindelöf and so there is an $x_s \in \bigcap_{A \in \U} \overline{p_s(A)}.$ \\
+        Now, let $W_s$ be a neighborhood of $x_s \in X_s$, then $W_s \cap p_s(A) \neq \es$ for all $A \in \U$ which means $p_s^{-1}(W_s) \cap A \neq \es$ for all $A \in \U$ and so by $(*)$, $p_s^{-1}(W_s) \in \U$ for all $s \in S$. \\
+        To finish up the proof, we will show that $x = \{x_s\}_{s \in S} \in \bigcap_{A \in \U} \overline{A}.$ \\
+        For which, observe that $p_{s_0}^{-1}(W_{s_0}) = \prod_{s \in S} V_s$ where $V_s = X_s$ for $s \neq s_0$ and $V_{s_0} = W_{s_0} (\#)$. Recall that the set of products $\prod_{s \in S} U_s$ such that $U_s \neq X_s$ only for $<\de$ many $s \in S$ and $x_s \in U_s \st_{open} X_s$ for all $s \in S$ is a base at $x = \{x_s\}_{s \in S}$. Since, $\U$ is $\de-$complete, then this base at $x$ is contained in $\U$ by $(\#)$ and so for any neighborhood $U$ of $x$, $U \cap A \neq \es$ for all $A \in \U$ and so $x \in \overline{A}$ for all $A \in \U.$
+    \end{proof}
+\end{theorem}
+
+\begin{theorem}
+    For infinite cardinals $\de \leq \ka$, the following are equivalent. 
+    \begin{enumerate}
+        \item $\ka$ is $\de-$strongly compact. 
+        \item Products of $\de-$Lindelöf spaces are $\ka-$Lindelöf in the product topology. 
+        \item Products of $\de-$Lindelöf spaces are $\ka-$Lindelöf in the $\de-$box topology.
+    \end{enumerate}
+    \begin{proof}
+        (1) $\implies$ (3) by Theorem \ref{Big generalized}. \\
+        (3) $\implies$ (2) Trivial, as the product topology is contained in the $\de-$box topology. \\
+        $(2) \implies (1)$ By the work of Usoba (Theorem 1.3) in \cite{USUBA2021107538}.
+    \end{proof}
+\end{theorem}
+
+\nocite{Hodel,USUBA2021107538,munkres2000topology,Eng89,Bagmag}
+\printbibliography
+\end{document}
